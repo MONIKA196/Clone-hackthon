@@ -1,0 +1,41 @@
+erDiagram
+    USER ||--o{ BOARD : owns
+    BOARD ||--o{ LIST : contains
+    LIST ||--o{ CARD : contains
+    BOARD ||--o{ LABEL : defines
+    CARD ||--o{ CARD_LABEL : has
+    LABEL ||--o{ CARD_LABEL : assigned_to
+    USER {
+      int id
+      string name
+      string email
+      string password_hash
+    }
+    BOARD {
+      int id
+      int owner_id
+      string title
+    }
+    LIST {
+      int id
+      int board_id
+      string title
+      int position
+    }
+    CARD {
+      int id
+      int list_id
+      string title
+      string description
+      int position
+    }
+    LABEL {
+      int id
+      int board_id
+      string name
+      string color
+    }
+    CARD_LABEL {
+      int card_id
+      int label_id
+    }

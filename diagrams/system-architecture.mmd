@@ -1,0 +1,7 @@
+flowchart LR
+    U[User] --> FE[React + TypeScript Frontend]
+    FE --> API[FastAPI REST API]
+    API --> AUTH[Authentication and Validation]
+    AUTH --> DB[(MySQL Database)]
+    DB --> API
+    API --> FE
